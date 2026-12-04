@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampung & Co. — Activity</title>
+    <style>
+        :root {
+            --primary: #a67b5b;
+            --primary-dark: #855e42;
+            --secondary: #c89d7c;
+            --bg: #f8f6f2;
+            --card-bg: #ffffff;
+            --text: #2c2a29;
+            --text-muted: #6c6661;
+            --border: #e5dfd7;
+            --accent-bg: #fdf8f2;
+            --success: #2e7d32;
+            --success-bg: #edf7ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c2a29 0%, #443f3c 100%);
+            color: #fff;
+            padding: 2.5rem 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Group Metadata Bar */
+        .group-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: -1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .group-bar label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .group-bar input {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: var(--bg);
+        }
+
+        .group-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin: 1.5rem 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Navigation Tabs - Single Line */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 0.45rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.75rem;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.55rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            flex: 1 0 auto;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .tab-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            flex-shrink: 0;
+        }
+
+        .tab-btn.completed .tab-status {
+            background: #4caf50;
+        }
+
+        .tab-btn.active .tab-status {
+            background: #fff;
+        }
+
+        /* Section Cards */
+        .section-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .section-header .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .section-header .subtitle a {
+            color: var(--primary-dark);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .section-header .subtitle a:hover {
+            color: var(--primary);
+        }
+
+        /* Case Context Styling */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .stat-card {
+            background: var(--accent-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--secondary);
+            padding: 1.1rem;
+            border-radius: 8px;
+        }
+
+        .stat-card h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-card .highlight {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .challenge-box {
+            background: #faf6f2;
+            border: 1px solid #e6d7c8;
+            border-left: 5px solid var(--primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .challenge-box h3 {
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .role-box {
+            background: #f2f7fb;
+            border: 1px solid #cce0f5;
+            border-left: 5px solid #2b6cb0;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .role-box h3 {
+            color: #1a4977;
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Interactive Form Elements */
+        .prompt-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .prompt-label {
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+
+        .prompt-hint {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(166, 123, 91, 0.15);
+        }
+
+        /* Interactive Chips / Multi-select */
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .chip {
+            padding: 0.45rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--bg);
+            cursor: pointer;
+            font-size: 0.88rem;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+        }
+
+        .chip.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* POP Rating Matrix */
+        .pop-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .pop-table th, .pop-table td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .pop-table th {
+            background: var(--bg);
+            font-weight: 700;
+        }
+
+        .pop-table select, .pop-table input[type="text"] {
+            width: 100%;
+            padding: 0.45rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+
+        /* Radio Decision Cards */
+        .decision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .decision-card {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .decision-card:hover {
+            border-color: var(--primary);
+        }
+
+        .decision-card.selected {
+            border-color: var(--primary);
+            background: #faf6f2;
+        }
+
+        .decision-card h4 {
+            margin-bottom: 0.3rem;
+            color: var(--primary-dark);
+        }
+
+        .decision-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #ece7df;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #1b5e20;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2c2a29;
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media print {
+            .nav-tabs, .btn-row, .progress-wrapper, .no-print {
+                display: none !important;
+            }
+            .section-panel {
+                display: block !important;
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin-bottom: 2rem;
+            }
+            body {
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">ACTIVITY</div>
+    <h1>Kampung &amp; Co.</h1>
+</header>
+
+<div class="container">
+    <!-- Group Details -->
+    <div class="group-bar">
+        <div>
+            <label for="groupMembers">Team Members</label>
+            <input type="text" id="groupMembers" placeholder="Enter student names..." oninput="saveState()">
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-wrapper">
+        <span id="progressText">Workshop Progress: 0% Complete</span>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button class="btn btn-secondary no-print" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="resetAll()">Reset Workspace</button>
+    </div>
+
+    <!-- Navigation Tabs (Single Line) -->
+    <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('overview')" id="tab-overview">
+            <span class="tab-status" style="background:#4caf50;"></span> Brief and Your Role
+        </button>
+        <button class="tab-btn" onclick="switchTab('task1')" id="tab-task1">
+            <span class="tab-status" id="status-task1"></span> 1. Target Audience
+        </button>
+        <button class="tab-btn" onclick="switchTab('task2')" id="tab-task2">
+            <span class="tab-status" id="status-task2"></span> 2. POD
+        </button>
+        <button class="tab-btn" onclick="switchTab('task3')" id="tab-task3">
+            <span class="tab-status" id="status-task3"></span> 3. POP
+        </button>
+        <button class="tab-btn" onclick="switchTab('task4')" id="tab-task4">
+            <span class="tab-status" id="status-task4"></span> 4. Brand Positioning
+        </button>
+    </nav>
+
+    <!-- SECTION 0: BACKGROUND & ROLE -->
+    <section class="section-panel active" id="panel-overview">
+        <div class="section-header">
+            <h2>Background</h2>
+            <p class="subtitle">
+                <a href="https://images.openai.com/static-rsc-4/2I8XaX9iwZe8_o4zIHW7sZM4SKZKfzLkBpKKMpfWoPHJ3c2u3K0KBSKqwHZsrLCgrV0IflfRIBnr2lRW7eUrFtu0tAx9lh7KZAFuIml72_LfZS0PlMLMHQPiORbH5Yp0zyvnvm7Ro1_IdeaIV3_uCki8TLlDmJtU0zA_Me_1DPk?purpose=inline" target="_blank" rel="noopener noreferrer">
+                    Source: Marketing-Interactive — "Lessons from Kampung &amp; Co: Why a brand name can make or break a launch"
+                </a>
+            </p>
+        </div>
+
+        <p style="margin-bottom: 1rem;">
+            <strong>Kampung &amp; Co.</strong> was introduced as a retail initiative (aligned with the <em>"Satu Kampung, Satu Produk"</em> policy in Bukit Bintang, KL) to promote locally produced Malaysian goods and support communities in Kampung Baru. However, its brand name and visual identity sparked heated debate on social media.
+        </p>
+
+        <p style="margin-bottom: 1rem;">
+            The core controversy centred on the pairing of <strong>Chinese characters (新村好店)</strong> alongside the <strong>Malay word "Kampung"</strong>. Some consumers criticised the branding on cultural and language grounds, whereas others defended it as an inclusive approach capable of attracting tourists and elevating local artisans.
+        </p>
+
+        <div class="case-grid">
+            <div class="stat-card">
+                <h4>Social Listening — CARMA</h4>
+                <div class="highlight">Largely Negative Sentiment</div>
+                <p style="font-size:0.88rem;">Observed substantial backlash focused on cultural sensitivities, linguistic alignment, and expectations around the term "Kampung".</p>
+            </div>
+            <div class="stat-card">
+                <h4>Social Listening — Dataxet Malaysia</h4>
+                <div class="highlight">65% Defended the Brand</div>
+                <p style="font-size:0.88rem;">Found that nearly two-thirds of online discussions defended the brand's multicultural visual approach and community mission.</p>
+            </div>
+        </div>
+
+        <div class="challenge-box">
+            <h3>The Core Strategic Challenge</h3>
+            <p>How can Kampung &amp; Co. position itself as an inclusive Malaysian brand that celebrates local communities without alienating different consumer groups?</p>
+        </div>
+
+        <div class="role-box">
+            <h3>Your Role: Brand Management Consultancy Team</h3>
+            <p>Imagine that Kampung &amp; Co. has appointed your group as its brand management consultancy team. Management wants you to evaluate the controversy and propose an actionable strategy to strengthen the brand's identity and public perception across four key tasks.</p>
+        </div>
+
+        <div class="btn-row">
+            <span></span>
+            <button class="btn btn-primary" onclick="switchTab('task1')">Start Task 1: Target Audience &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 1: TASK 1 - TARGET AUDIENCE -->
+    <section class="section-panel" id="panel-task1">
+        <div class="section-header">
+            <h2>Task 1: Target Audience</h2>
+            <p class="subtitle">Define who Kampung &amp; Co. should prioritize and uncover their underlying purchase motivations.</p>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label">1. Select Primary &amp; Secondary Consumer Segments</label>
+            <span class="prompt-hint">Click to select the key segments Kampung &amp; Co. should focus on:</span>
+            <div class="chip-group" id="audienceChips">
+                <div class="chip" onclick="toggleChip(this, 'audienceSegments')">Local Residents (Urban Malaysians)</div>
+                <div class="chip" onclick="toggleChip(this, 'audienceSegments')">International Tourists</div>
+                <div class="chip" onclick="toggleChip(this, 'audienceSegments')">Young Consumers (Gen Z &amp; Millennials)</div>
+                <div class="chip" onclick="toggleChip(this, 'audienceSegments')">Families &amp; Household Shoppers</div>
+                <div class="chip" onclick="toggleChip(this, 'audienceSegments')">Corporate / Cultural Gift Buyers</div>
+            </div>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t1_who">2. Who should Kampung &amp; Co. target, and why?</label>
+            <span class="prompt-hint">Discuss whether the brand should focus on local residents, tourists, young consumers, or families—and explain how your chosen prioritization resolves the Bukit Bintang / Kampung Baru context.</span>
+            <textarea id="t1_who" placeholder="Write your group's target audience segmentation strategy here..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t1_motivations">3. What would motivate these consumers to visit the store and purchase its products?</label>
+            <span class="prompt-hint">Consider functional, emotional, cultural, and social drivers (e.g., authenticity, gifting, supporting local artisans, aesthetic retail experience).</span>
+            <textarea id="t1_motivations" placeholder="Detail the key visit and purchase drivers for each selected segment..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="switchTab('overview')">&larr; Back to Brief and Your Role</button>
+            <button class="btn btn-primary" onclick="switchTab('task2')">Next: Task 2 (POD) &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TASK 2 - POD -->
+    <section class="section-panel" id="panel-task2">
+        <div class="section-header">
+            <h2>Task 2: Points of Difference (POD)</h2>
+            <p class="subtitle">Establish how Kampung &amp; Co. sets itself apart from conventional supermarkets and tourist souvenir shops.</p>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t2_diff">1. What makes Kampung &amp; Co. different from conventional supermarkets and souvenir shops?</label>
+            <span class="prompt-hint">Compare curation, storytelling, origin authenticity, packaging, and store atmosphere against mass-market grocers and generic Bukit Bintang souvenir stalls.</span>
+            <textarea id="t2_diff" placeholder="Explain how Kampung & Co. differentiates itself from both supermarkets and souvenir shops..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t2_advantage">2. How can supporting local Malaysian communities become its competitive advantage?</label>
+            <span class="prompt-hint">Think about social impact branding, direct-from-village supply chains ("Satu Kampung, Satu Produk"), artisan storytelling, and ethical consumerism.</span>
+            <textarea id="t2_advantage" placeholder="Outline how community empowerment translates into a defensible competitive edge..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t2_value">3. What unique value does it offer consumers?</label>
+            <span class="prompt-hint">Summarize the core value proposition (emotional + functional + cultural value) that customers cannot easily get elsewhere.</span>
+            <textarea id="t2_value" placeholder="Articulate Kampung & Co.'s unique customer value proposition..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="switchTab('task1')">&larr; Previous: Task 1</button>
+            <button class="btn btn-primary" onclick="switchTab('task3')">Next: Task 3 (POP) &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 3: TASK 3 - POP -->
+    <section class="section-panel" id="panel-task3">
+        <div class="section-header">
+            <h2>Task 3: Points of Parity (POP)</h2>
+            <p class="subtitle">Identify the baseline retail standards Kampung &amp; Co. must meet to compete effectively in modern retail.</p>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Even with a strong social mission, shoppers will not return if baseline retail expectations fail. Assess the priority level and define the required standard for each retail dimension below:
+        </p>
+
+        <table class="pop-table">
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Retail Dimension</th>
+                    <th style="width: 20%;">Priority Level</th>
+                    <th>Required Standard / Action to Compete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Product Quality</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Packaging, shelf-life, hygiene, halal/safety standards</span></td>
+                    <td>
+                        <select id="pop_quality_prio" onchange="saveState()">
+                            <option value="Essential (Must-Have)">Essential (Must-Have)</option>
+                            <option value="High Priority">High Priority</option>
+                            <option value="Moderate Priority">Moderate Priority</option>
+                        </select>
+                    </td>
+                    <td><input type="text" id="pop_quality_note" placeholder="e.g., Consistent QC, Halal certification, modern airtight packaging..." oninput="saveState()"></td>
+                </tr>
+                <tr>
+                    <td><strong>Affordability</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Value-for-money vs. artisan pricing</span></td>
+                    <td>
+                        <select id="pop_price_prio" onchange="saveState()">
+                            <option value="High Priority">High Priority</option>
+                            <option value="Essential (Must-Have)">Essential (Must-Have)</option>
+                            <option value="Moderate Priority">Moderate Priority</option>
+                        </select>
+                    </td>
+                    <td><input type="text" id="pop_price_note" placeholder="e.g., Tiered pricing (RM10–RM50) for everyday snacks vs. premium gifts..." oninput="saveState()"></td>
+                </tr>
+                <tr>
+                    <td><strong>Convenience</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Location, store layout, payment, online access</span></td>
+                    <td>
+                        <select id="pop_conv_prio" onchange="saveState()">
+                            <option value="High Priority">High Priority</option>
+                            <option value="Essential (Must-Have)">Essential (Must-Have)</option>
+                            <option value="Moderate Priority">Moderate Priority</option>
+                        </select>
+                    </td>
+                    <td><input type="text" id="pop_conv_note" placeholder="e.g., E-wallet/card payments, travel-friendly carry packs, online delivery..." oninput="saveState()"></td>
+                </tr>
+                <tr>
+                    <td><strong>Product Variety</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Assortment across food, crafts, wellness</span></td>
+                    <td>
+                        <select id="pop_var_prio" onchange="saveState()">
+                            <option value="High Priority">High Priority</option>
+                            <option value="Essential (Must-Have)">Essential (Must-Have)</option>
+                            <option value="Moderate Priority">Moderate Priority</option>
+                        </select>
+                    </td>
+                    <td><input type="text" id="pop_var_note" placeholder="e.g., Balanced mix of snacks, sauces, handicrafts across different states..." oninput="saveState()"></td>
+                </tr>
+                <tr>
+                    <td><strong>Customer Experience</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Service, sampling, bilingual/trilingual signage</span></td>
+                    <td>
+                        <select id="pop_exp_prio" onchange="saveState()">
+                            <option value="Essential (Must-Have)">Essential (Must-Have)</option>
+                            <option value="High Priority">High Priority</option>
+                            <option value="Moderate Priority">Moderate Priority</option>
+                        </select>
+                    </td>
+                    <td><input type="text" id="pop_exp_note" placeholder="e.g., Product tasting stations, friendly storytelling staff, clear QR origin tags..." oninput="saveState()"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t3_summary">Synthesis: Which POP is most critical to prevent customer drop-off?</label>
+            <textarea id="t3_summary" placeholder="Explain how Kampung & Co. can balance authentic village roots with modern retail expectations..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="switchTab('task2')">&larr; Previous: Task 2</button>
+            <button class="btn btn-primary" onclick="switchTab('task4')">Next: Task 4 (Brand Positioning) &rarr;</button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TASK 4 - BRAND POSITIONING -->
+    <section class="section-panel" id="panel-task4">
+        <div class="section-header">
+            <h2>Task 4: Brand Positioning &amp; Identity Strategy</h2>
+            <p class="subtitle">Evaluate the naming controversy, cultural semiotics, and strategic direction forward.</p>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t4_name">1. Does the name "Kampung &amp; Co." communicate the brand's purpose effectively?</label>
+            <span class="prompt-hint">Analyze the juxtaposition of "Kampung" (traditional village heritage) and "&amp; Co." (modern, collective enterprise).</span>
+            <textarea id="t4_name" placeholder="Evaluate the strengths and limitations of the brand name..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t4_scripts">2. How does the use of Malay and Chinese characters influence consumer perceptions?</label>
+            <span class="prompt-hint">Consider why some consumers felt alienated (cultural association of "Kampung" vs. "Kampung Baru / New Village" context) while 65% viewed it positively.</span>
+            <textarea id="t4_scripts" placeholder="Discuss the semiotic and emotional impact of pairing Malay and Chinese scripts..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label" for="t4_multicultural">3. Can a brand represent Malaysia's multicultural identity without creating misunderstandings?</label>
+            <span class="prompt-hint">Propose design, linguistic, or storytelling guardrails (e.g., Bahasa Melayu prominence, inclusive multi-script representation, clear brand narrative).</span>
+            <textarea id="t4_multicultural" placeholder="Explain how Malaysian brands can authentically signal inclusivity without triggering backlash..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="prompt-group">
+            <label class="prompt-label">4. Strategic Recommendation: Maintain Identity or Reposition?</label>
+            <span class="prompt-hint">Select your consultancy team's recommended direction and justify it below:</span>
+            <div class="decision-grid" id="positioningDecision">
+                <div class="decision-card" onclick="selectDecision(this, 'Maintain & Clarify Existing Identity')">
+                    <h4>Option A: Maintain &amp; Clarify</h4>
+                    <p>Keep the current name and logo, but strengthen brand storytelling and clarify the "New Village / Local Community" context.</p>
+                </div>
+                <div class="decision-card" onclick="selectDecision(this, 'Refine Visual & Linguistic Hierarchy')">
+                    <h4>Option B: Evolve / Refine Identity</h4>
+                    <p>Retain "Kampung &amp; Co." while adjusting typography, script hierarchy, or adding inclusive Malaysian visual cues.</p>
+                </div>
+                <div class="decision-card" onclick="selectDecision(this, 'Full Brand Repositioning')">
+                    <h4>Option C: Full Repositioning</h4>
+                    <p>Overhaul the visual identity and naming architecture to eliminate ambiguity and broaden national appeal.</p>
+                </div>
+            </div>
+            <textarea id="t4_reposition_rationale" placeholder="Justify your chosen positioning direction and outline concrete implementation steps..." oninput="saveState()"></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="switchTab('task3')">&larr; Previous: Task 3</button>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-success" onclick="copyResponses()">Copy All Responses</button>
+                <button class="btn btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+    const STORAGE_KEY = 'kampung_co_activity_v4';
+    let state = {
+        groupMembers: '',
+        audienceSegments: [],
+        t1_who: '',
+        t1_motivations: '',
+        t2_diff: '',
+        t2_advantage: '',
+        t2_value: '',
+        pop_quality_prio: 'Essential (Must-Have)',
+        pop_quality_note: '',
+        pop_price_prio: 'High Priority',
+        pop_price_note: '',
+        pop_conv_prio: 'High Priority',
+        pop_conv_note: '',
+        pop_var_prio: 'High Priority',
+        pop_var_note: '',
+        pop_exp_prio: 'Essential (Must-Have)',
+        pop_exp_note: '',
+        t3_summary: '',
+        t4_name: '',
+        t4_scripts: '',
+        t4_multicultural: '',
+        positioningChoice: '',
+        t4_reposition_rationale: ''
+    };
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('panel-' + tabId).classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleChip(el, key) {
+        el.classList.toggle('selected');
+        const val = el.textContent.trim();
+        if (state[key].includes(val)) {
+            state[key] = state[key].filter(item => item !== val);
+        } else {
+            state[key].push(val);
+        }
+        saveState();
+    }
+
+    function selectDecision(el, choice) {
+        document.querySelectorAll('.decision-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        state.positioningChoice = choice;
+        saveState();
+    }
+
+    function saveState() {
+        const textIds = [
+            'groupMembers',
+            't1_who', 't1_motivations',
+            't2_diff', 't2_advantage', 't2_value',
+            'pop_quality_prio', 'pop_quality_note',
+            'pop_price_prio', 'pop_price_note',
+            'pop_conv_prio', 'pop_conv_note',
+            'pop_var_prio', 'pop_var_note',
+            'pop_exp_prio', 'pop_exp_note',
+            't3_summary',
+            't4_name', 't4_scripts', 't4_multicultural', 't4_reposition_rationale'
+        ];
+        textIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) state[id] = el.value;
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateProgress();
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+            updateProgress();
+            return;
+        }
+        try {
+            state = { ...state, ...JSON.parse(saved) };
+            Object.keys(state).forEach(key => {
+                const el = document.getElementById(key);
+                if (el) {
+                    el.value = state[key] || '';
+                }
+            });
+
+            // Restore chips
+            document.querySelectorAll('#audienceChips .chip').forEach(chip => {
+                if (state.audienceSegments.includes(chip.textContent.trim())) {
+                    chip.classList.add('selected');
+                }
+            });
+
+            // Restore decision card
+            if (state.positioningChoice) {
+                document.querySelectorAll('.decision-card').forEach(card => {
+                    if (card.getAttribute('onclick').includes(state.positioningChoice)) {
+                        card.classList.add('selected');
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('Failed to load state', e);
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const t1Done = state.t1_who.trim().length > 10 && state.t1_motivations.trim().length > 10;
+        const t2Done = state.t2_diff.trim().length > 10 && state.t2_advantage.trim().length > 10 && state.t2_value.trim().length > 10;
+        const t3Done = (state.pop_quality_note.trim().length > 3 || state.t3_summary.trim().length > 10);
+        const t4Done = state.t4_name.trim().length > 10 && state.t4_scripts.trim().length > 10 && state.positioningChoice !== '';
+
+        document.getElementById('tab-task1').classList.toggle('completed', t1Done);
+        document.getElementById('tab-task2').classList.toggle('completed', t2Done);
+        document.getElementById('tab-task3').classList.toggle('completed', t3Done);
+        document.getElementById('tab-task4').classList.toggle('completed', t4Done);
+
+        const completedCount = [t1Done, t2Done, t3Done, t4Done].filter(Boolean).length;
+        const pct = Math.round((completedCount / 4) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = `Workshop Progress: ${pct}% Complete (${completedCount}/4 Tasks)`;
+    }
+
+    function copyResponses() {
+        const segments = state.audienceSegments.length ? state.audienceSegments.join(', ') : 'None selected';
+        const text = `KAMPUNG & CO. — ACTIVITY RESPONSES
+Team Members: ${state.groupMembers || '—'}
+
+1. TARGET AUDIENCE
+- Selected Segments: ${segments}
+- Targeting Rationale: ${state.t1_who || '—'}
+- Consumer Motivations: ${state.t1_motivations || '—'}
+
+2. POINTS OF DIFFERENCE (POD)
+- Vs. Supermarkets & Souvenir Shops: ${state.t2_diff || '—'}
+- Community Competitive Advantage: ${state.t2_advantage || '—'}
+- Unique Value Proposition: ${state.t2_value || '—'}
+
+3. POINTS OF PARITY (POP)
+- Product Quality (${state.pop_quality_prio}): ${state.pop_quality_note || '—'}
+- Affordability (${state.pop_price_prio}): ${state.pop_price_note || '—'}
+- Convenience (${state.pop_conv_prio}): ${state.pop_conv_note || '—'}
+- Product Variety (${state.pop_var_prio}): ${state.pop_var_note || '—'}
+- Customer Experience (${state.pop_exp_prio}): ${state.pop_exp_note || '—'}
+- Synthesis: ${state.t3_summary || '—'}
+
+4. BRAND POSITIONING & IDENTITY STRATEGY
+- Recommended Direction: ${state.positioningChoice || 'None selected'}
+- Name Evaluation: ${state.t4_name || '—'}
+- Malay & Chinese Script Perceptions: ${state.t4_scripts || '—'}
+- Multicultural Guardrails: ${state.t4_multicultural || '—'}
+- Implementation Rationale: ${state.t4_reposition_rationale || '—'}`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('All responses copied to clipboard!');
+        });
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function resetAll() {
+        if (confirm('Clear all entered group responses and reset the workspace?')) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadState);
+</script>
+
+</body>
+</html>
